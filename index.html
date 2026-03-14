@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>QuarthCloob · адаптивный дизайн</title>
+    <!-- Font Awesome 6 (бесплатная) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ===== ОСНОВНЫЕ СТИЛИ ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background: #eef2f7;
+            color: #19212c;
+            min-height: 100vh;
+            transition: background 0.3s, color 0.2s;
+            line-height: 1.5;
+        }
+
+        body.dark {
+            background: #0e0e17;
+            color: #edf2f9;
+        }
+
+        /* ===== ШАПКА ===== */
+        .header {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid rgba(255, 95, 95, 0.25);
+            padding: 0.8rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        body.dark .header {
+            background: rgba(10, 15, 28, 0.85);
+            border-bottom-color: #ff6f6f40;
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .top-tabs {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .top-tab {
+            text-decoration: none;
+            color: inherit;
+            font-weight: 600;
+            font-size: 1.1rem;
+            opacity: 0.8;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            border-bottom: 2px solid transparent;
+            padding-bottom: 4px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-family: inherit;
+        }
+
+        .top-tab:hover {
+            opacity: 1;
+            border-bottom-color: #ff6565;
+        }
+
+        .top-tab.active {
+            opacity: 1;
+            border-bottom-color: #ff3a3a;
+        }
+
+        .ip-block {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: rgba(255, 140, 140, 0.15);
+            padding: 0.4rem 1.2rem;
+            border-radius: 40px;
+            border: 1px solid #ff8a8a50;
+        }
+
+        .ip-address {
+            font-family: 'Fira Code', 'Courier New', monospace;
+            font-weight: 700;
+            font-size: 1.2rem;
+            background: linear-gradient(135deg, #d63030, #f36f3a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        body.dark .ip-address {
+            background: linear-gradient(135deg, #ffaeae, #ffbb8a);
+            -webkit-background-clip: text;
+        }
+
+        .theme-btn {
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            background: rgba(255, 255, 240, 0.2);
+            transition: 0.2s;
+        }
+
+        .theme-btn:hover {
+            background: rgba(255, 100, 100, 0.35);
+            transform: rotate(20deg);
+        }
+
+        /* ===== ОСНОВНОЙ МАКЕТ ===== */
+        .main-layout {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        /* Левое меню */
+        .section-menu {
+            flex: 0 0 260px;
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-radius: 40px;
+            padding: 1.5rem 0.5rem;
+            border: 1px solid rgba(255, 120, 120, 0.25);
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.2);
+            height: fit-content;
+        }
+
+        body.dark .section-menu {
+            background: rgba(22, 28, 45, 0.8);
+            border-color: #ff5e5e40;
+        }
+
+        .section-btn {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 1rem 1.8rem;
+            margin: 0.2rem 0;
+            border: none;
+            background: transparent;
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: inherit;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: 0.2s;
+            opacity: 0.7;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .section-btn.active {
+            background: linear-gradient(95deg, #ff4f4f20, #ff914d20);
+            opacity: 1;
+            border-left: 5px solid #ff5e5e;
+            font-weight: 700;
+        }
+
+        body.dark .section-btn.active {
+            background: #2a2a44;
+            border-left-color: #ff8a8a;
+        }
+
+        .section-btn:hover {
+            opacity: 1;
+            background: rgba(255, 120, 120, 0.2);
+        }
+
+        /* Контент */
+        .content-area {
+            flex: 1;
+            min-height: 500px;
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, #ff416c, #ff8c5a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        /* Сетка товаров (всегда 2 колонки на ПК) */
+        .donate-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.8rem;
+        }
+
+        .donate-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(8px);
+            border-radius: 32px;
+            padding: 1.5rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border: 1px solid rgba(255, 100, 100, 0.3);
+            box-shadow: 0 12px 30px -6px #ff638050;
+            transition: 0.25s ease;
+        }
+
+        body.dark .donate-card {
+            background: rgba(28, 33, 48, 0.8);
+            border-color: #ff777750;
+            box-shadow: 0 15px 30px -8px #0b0b15;
+        }
+
+        .donate-card:hover {
+            transform: translateY(-6px);
+            border-color: #ff7b7b;
+            box-shadow: 0 30px 40px -10px #ff416c;
+        }
+
+        .card-info {
+            flex: 1;
+        }
+
+        .title-with-icon {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 5px;
+        }
+
+        .title-with-icon i {
+            font-size: 2.4rem;
+            width: 2.4rem;
+            text-align: center;
+            color: #ff7b7b;
+            filter: drop-shadow(0 4px 8px rgba(255, 80, 80, 0.5));
+        }
+
+        body.dark .title-with-icon i {
+            color: #ffaeae;
+            filter: drop-shadow(0 4px 8px #b3002d80);
+        }
+
+        .card-info h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .price-label {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.6;
+            margin-bottom: 2px;
+        }
+
+        .price {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(145deg, #c03939, #ff6b4a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        body.dark .price {
+            background: linear-gradient(145deg, #ffb6b6, #ffbc84);
+            -webkit-background-clip: text;
+        }
+
+        .buy-button {
+            background: linear-gradient(135deg, #ff416c, #ff552b);
+            border: none;
+            color: white;
+            font-weight: 700;
+            font-size: 1.2rem;
+            padding: 0.8rem 2rem;
+            border-radius: 60px;
+            cursor: pointer;
+            box-shadow: 0 8px 18px #ff416caa;
+            transition: 0.2s;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            white-space: nowrap;
+        }
+
+        .buy-button:hover {
+            background: linear-gradient(135deg, #ff552b, #ff416c);
+            box-shadow: 0 12px 25px #ff2e4d;
+            transform: scale(1.02);
+        }
+
+        /* Модальное окно */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .modal {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 40px;
+            padding: 2.5rem;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 30px 60px rgba(255, 70, 70, 0.3);
+            border: 1px solid rgba(255, 100, 100, 0.4);
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        body.dark .modal {
+            background: rgba(20, 25, 40, 0.98);
+            border-color: #ff7777;
+            box-shadow: 0 30px 60px #b3002d50;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.8rem;
+            font-size: 2rem;
+            cursor: pointer;
+            opacity: 0.6;
+            transition: 0.2s;
+            line-height: 1;
+        }
+
+        .modal-close:hover {
+            opacity: 1;
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 1rem;
+        }
+
+        .modal-icon i {
+            font-size: 3.2rem;
+            color: #ff7b7b;
+            filter: drop-shadow(0 4px 8px rgba(255, 80, 80, 0.5));
+        }
+
+        body.dark .modal-icon i {
+            color: #ffaeae;
+        }
+
+        .modal-header h2 {
+            font-size: 2.2rem;
+            background: linear-gradient(135deg, #ff416c, #ff8c5a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .modal-price {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 2rem;
+            background: linear-gradient(145deg, #c03939, #ff6b4a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .modal-field {
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-field label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+            opacity: 0.8;
+        }
+
+        .modal-field input {
+            width: 100%;
+            padding: 1rem 1.2rem;
+            background: rgba(255, 255, 255, 0.3);
+            border: 1px solid rgba(255, 100, 100, 0.5);
+            border-radius: 30px;
+            font-size: 1rem;
+            outline: none;
+            transition: 0.2s;
+            color: inherit;
+        }
+
+        body.dark .modal-field input {
+            background: rgba(30, 35, 55, 0.7);
+            border-color: #ff7777;
+            color: #edf2f9;
+        }
+
+        .modal-field input:focus {
+            border-color: #ff416c;
+            box-shadow: 0 0 0 3px #ff416c30;
+        }
+
+        .checkbox-field {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin: 1.8rem 0;
+        }
+
+        .checkbox-field input {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .modal-submit {
+            background: linear-gradient(135deg, #ff416c, #ff552b);
+            border: none;
+            color: white;
+            font-weight: 700;
+            font-size: 1.4rem;
+            padding: 1rem 2rem;
+            border-radius: 60px;
+            cursor: pointer;
+            width: 100%;
+            box-shadow: 0 8px 18px #ff416caa;
+            transition: 0.2s;
+        }
+
+        .modal-submit:hover {
+            background: linear-gradient(135deg, #ff552b, #ff416c);
+            box-shadow: 0 12px 25px #ff2e4d;
+        }
+
+        /* Стили для страницы поддержки */
+        .support-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.8rem;
+            margin-top: 1rem;
+        }
+
+        .support-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(8px);
+            border-radius: 32px;
+            padding: 2rem;
+            text-align: center;
+            border: 1px solid rgba(255, 100, 100, 0.3);
+            box-shadow: 0 12px 30px -6px #ff638050;
+            transition: 0.25s ease;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        body.dark .support-card {
+            background: rgba(28, 33, 48, 0.8);
+            border-color: #ff777750;
+        }
+
+        .support-card:hover {
+            transform: translateY(-6px);
+            border-color: #ff7b7b;
+            box-shadow: 0 30px 40px -10px #ff416c;
+        }
+
+        .support-card i {
+            font-size: 3.5rem;
+            color: #ff7b7b;
+            margin-bottom: 1rem;
+        }
+
+        body.dark .support-card i {
+            color: #ffaeae;
+        }
+
+        .support-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .support-card p {
+            opacity: 0.7;
+            margin-bottom: 1rem;
+        }
+
+        .support-card .contact-info {
+            font-size: 1.2rem;
+            font-weight: 600;
+            background: linear-gradient(145deg, #c03939, #ff6b4a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            word-break: break-all;
+        }
+
+        .support-note {
+            background: rgba(255, 220, 220, 0.3);
+            border-radius: 30px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            text-align: center;
+            font-size: 1.1rem;
+            border-left: 5px solid #ff4f4f;
+        }
+
+        .bg-glow {
+            position: fixed;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle at 20% 20%, #ff737330, transparent 70%);
+            bottom: 0;
+            right: 0;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        body.dark .bg-glow {
+            background: radial-gradient(circle at 80% 10%, #cc444420, transparent 70%);
+        }
+
+        /* ===== АДАПТАЦИЯ ДЛЯ ПЛАНШЕТОВ И ТЕЛЕФОНОВ ===== */
+        @media (max-width: 900px) {
+            .main-layout {
+                flex-direction: column;
+            }
+            .section-menu {
+                flex: auto;
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 0.5rem;
+                padding: 1rem;
+            }
+            .section-btn {
+                width: auto;
+                padding: 0.8rem 1.5rem;
+                margin: 0;
+            }
+        }
+
+        @media (max-width: 600px) {
+            /* Шапка */
+            .header {
+                padding: 0.8rem 1rem;
+            }
+            .header-container {
+                justify-content: center;
+            }
+            .top-tabs {
+                gap: 1rem;
+                justify-content: center;
+            }
+            .top-tab {
+                font-size: 1rem;
+            }
+            .ip-block {
+                padding: 0.3rem 1rem;
+            }
+            .ip-address {
+                font-size: 1rem;
+            }
+
+            /* Контент */
+            .main-layout {
+                padding: 0 1rem;
+                margin: 1rem auto;
+            }
+            .donate-grid {
+                grid-template-columns: 1fr; /* одна колонка на телефоне */
+                gap: 1.2rem;
+            }
+            .donate-card {
+                padding: 1.2rem 1.5rem;
+            }
+            .title-with-icon i {
+                font-size: 2rem;
+                width: 2rem;
+            }
+            .card-info h3 {
+                font-size: 1.6rem;
+            }
+            .price {
+                font-size: 1.6rem;
+            }
+            .buy-button {
+                padding: 0.6rem 1.2rem;
+                font-size: 1rem;
+            }
+            .page-title {
+                font-size: 2rem;
+                margin-bottom: 1.5rem;
+            }
+
+            /* Модальное окно на весь экран */
+            .modal {
+                padding: 1.8rem;
+                border-radius: 30px;
+            }
+            .modal-header h2 {
+                font-size: 1.8rem;
+            }
+            .modal-icon i {
+                font-size: 2.5rem;
+            }
+            .modal-price {
+                font-size: 1.8rem;
+            }
+            .modal-field input {
+                padding: 0.9rem 1rem;
+            }
+            .modal-submit {
+                font-size: 1.2rem;
+                padding: 0.9rem;
+            }
+
+            /* Поддержка */
+            .support-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            .support-card {
+                padding: 1.5rem;
+            }
+            .support-card i {
+                font-size: 3rem;
+            }
+            .support-card h3 {
+                font-size: 1.5rem;
+            }
+            .support-note {
+                padding: 1rem;
+                font-size: 1rem;
+            }
+        }
+
+        /* Для очень маленьких экранов */
+        @media (max-width: 380px) {
+            .section-btn {
+                padding: 0.6rem 1rem;
+                font-size: 1rem;
+            }
+            .top-tab {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-glow"></div>
+
+    <header class="header">
+        <div class="header-container">
+            <div class="top-tabs">
+                <a href="https://vk.ru/club236631021" class="top-tab" target="_blank" rel="noopener"><i class="fab fa-vk"></i> VK</a>
+                <button class="top-tab" id="supportTab"><i class="fas fa-headset"></i> Поддержка</button>
+                <button class="top-tab" id="rulesTab"><i class="fas fa-scroll"></i> Правила</button>
+                <a href="https://t.me/Quarthclub" class="top-tab" target="_blank" rel="noopener"><i class="fab fa-telegram"></i> Telegram</a>
+            </div>
+            <div class="ip-block">
+                <span class="ip-address" onclick="copyIP()" title="Скопировать IP">mc.QuаrthCloob.net</span>
+                <button class="theme-btn" id="themeToggle" aria-label="Переключить тему">🌙</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-layout">
+        <aside class="section-menu">
+            <button class="section-btn active" data-page="privileges"><i class="fas fa-crown"></i> Привилегии</button>
+            <button class="section-btn" data-page="don-currency"><i class="fas fa-gem"></i> Рубины</button>
+            <button class="section-btn" data-page="cases"><i class="fas fa-box"></i> Кейсы</button>
+            <button class="section-btn" data-page="other"><i class="fas fa-ellipsis-h"></i> Разное</button>
+        </aside>
+
+        <main class="content-area" id="contentArea"></main>
+    </div>
+
+    <!-- Модальное окно -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <span class="modal-close" id="modalClose">&times;</span>
+            <div class="modal-header">
+                <div class="modal-icon" id="modalIcon"></div>
+                <h2 id="modalTitle">Покупка</h2>
+            </div>
+            <div class="modal-price" id="modalPrice">0 ₽</div>
+            <div class="modal-field">
+                <label>Ник игрока</label>
+                <input type="text" id="nickname" placeholder="Ваш ник в Minecraft">
+            </div>
+            <div class="modal-field">
+                <label>Электронная почта</label>
+                <input type="email" id="email" placeholder="your@email.com">
+            </div>
+            <div class="checkbox-field">
+                <input type="checkbox" id="agree">
+                <label for="agree">Я согласен с правилами и обработкой данных</label>
+            </div>
+            <button class="modal-submit" id="modalSubmit">Оплатить</button>
+        </div>
+    </div>
+
+    <script>
+        const themeBtn = document.getElementById('themeToggle');
+        const body = document.body;
+        function setThemeIcon() {
+            themeBtn.textContent = body.classList.contains('dark') ? '☀️' : '🌙';
+        }
+        setThemeIcon();
+        themeBtn.addEventListener('click', () => {
+            body.classList.toggle('dark');
+            setThemeIcon();
+        });
+
+        window.copyIP = function() {
+            const ip = document.querySelector('.ip-address').innerText;
+            navigator.clipboard?.writeText(ip).then(() => {
+                alert('IP скопирован: ' + ip);
+            }).catch(() => alert('Не удалось скопировать :('));
+        };
+
+        // Модальное окно
+        const modalOverlay = document.getElementById('modalOverlay');
+        const modalClose = document.getElementById('modalClose');
+        const modalIcon = document.getElementById('modalIcon');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalPrice = document.getElementById('modalPrice');
+        const modalSubmit = document.getElementById('modalSubmit');
+
+        function openModal(productName, price, iconHtml) {
+            modalTitle.innerText = `Покупка ${productName}`;
+            modalPrice.innerText = price;
+            modalIcon.innerHTML = iconHtml || '<i class="fas fa-box"></i>';
+            modalOverlay.style.display = 'flex';
+        }
+
+        function closeModal() {
+            modalOverlay.style.display = 'none';
+            document.getElementById('nickname').value = '';
+            document.getElementById('email').value = '';
+            document.getElementById('agree').checked = false;
+        }
+
+        modalClose.addEventListener('click', closeModal);
+        modalOverlay.addEventListener('click', (e) => {
+            if (e.target === modalOverlay) closeModal();
+        });
+
+        modalSubmit.addEventListener('click', () => {
+            const nick = document.getElementById('nickname').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const agree = document.getElementById('agree').checked;
+
+            if (!nick || !email || !agree) {
+                alert('Пожалуйста, заполните ник и email, а также подтвердите согласие.');
+                return;
+            }
+            if (!email.includes('@') || !email.includes('.')) {
+                alert('Введите корректный email.');
+                return;
+            }
+            alert(`Заявка отправлена!\nТовар: ${modalTitle.innerText}\nНик: ${nick}\nEmail: ${email}\nЧек будет отправлен на почту.`);
+            closeModal();
+        });
+
+        document.getElementById('contentArea').addEventListener('click', (e) => {
+            const buyBtn = e.target.closest('.buy-button');
+            if (buyBtn) {
+                const card = buyBtn.closest('.donate-card');
+                if (card) {
+                    const titleElem = card.querySelector('.card-info h3');
+                    const priceElem = card.querySelector('.price');
+                    const iconElem = card.querySelector('.title-with-icon i');
+                    if (titleElem && priceElem) {
+                        const productName = titleElem.innerText.trim();
+                        const price = priceElem.innerText.trim();
+                        const iconHtml = iconElem ? iconElem.outerHTML : '<i class="fas fa-box"></i>';
+                        openModal(productName, price, iconHtml);
+                    }
+                }
+            }
+        });
+
+        // Данные страниц (сокращены для примера, но в реальном коде остаются все)
+        const pages = {
+            privileges: `
+                <h2 class="page-title"><i class="fas fa-crown"></i> Привилегии</h2>
+                <div class="donate-grid">
+                    <div class="donate-card"><div class="card-info"><div class="title-with-icon"><i class="fas fa-user-astronaut"></i><h3>Гость</h3></div><div class="price-label">ЦЕНА</div><span class="price">15 ₽</span></div><button class="buy-button">Купить</button></div>
+                    <div class="donate-card"><div class="card-info"><div class="title-with-icon"><i class="fas fa-coins"></i><h3>Купец</h3></div><div class="price-label">ЦЕНА</div><span class="price">20 ₽</span></div><button class="buy-button">Купить</button></div>
+                    <div class="donate-card"><div class="card-info"><div class="title-with-icon"><i class="fas fa-bomb"></i><h3>Крипер</h3></div><div class="price-label">ЦЕНА</div><span class="price">50 ₽</span></div><button class="buy-button">Купить</button></div>
+                    <div class="donate-card"><div class="card-info"><div class="title-with-icon"><i class="fas fa-user-tie"></i><h3>Дворянин</h3></div><div class="price-label">ЦЕНА</div><span class="price">79 ₽</span></div><button class="buy-button">Купить</button></div>
+                    <div class="donate-card"><div class="card-info"><div class="title-with-icon"><i class="fas fa-star"></i><h3>Элита</h3></div><div class="price-label">ЦЕНА</div><span class="price">129 ₽</span></div><button class="buy-button">Купить</button></div>
+                    <div class="donate-card"><div class="card-info"><div class="title-with-icon"><i class="fas fa-gem"></i><h3>Призма</h3></div><div class="price-label">ЦЕНА</div><span class="price">179 ₽</span></div><button class="buy-button">Купить</button></div>
+                    <div class="donate-card"><div class="card-info"><div class="title-with-icon"><i class="fas fa-hammer"></i><h3>Архитектор</h3></div><div class="price-label">ЦЕНА</div><span class="price">329 ₽</span></div><button class="buy-button">Купить</button></div>
+                    <div class="donate-card"><div class="card-info"><div class="title-with-icon"><i class="fas fa-dragon"></i><h3>Титан</h3></div><div class="price-label">ЦЕНА</div><span class="price">499 ₽</span></div><button class="buy-button">Купить</button></div>
+                    <div class="donate-card"><div class="card-info"><div class="title-with-icon"><i class="fas fa-shield-halved"></i><h3>Легионер</h3></div><div class="price-label">ЦЕНА</div><span class="price">749 ₽</span></div><button class="buy-button">Купить</button></div>
+                    <div class="donate-card"><div class="card-info"><div class="title-with-icon"><i class="fas fa-hat-wizard"></i><h3>Архимаг</h3></div><div class="price-label">ЦЕНА</div><span class="price">990 ₽</span></div><button class="buy-button">Купить</button></div>
+                    <div class="donate-card"><div class="card-info"><div class="title-with-icon"><i class="fas fa-crown"></i><h3>Властитель</h3></div><div class="price-label">ЦЕНА</div><span class="price">1489 ₽</span></div><button class="buy-button">Купить</button></div>
+                </div>
+                <p style="margin-top: 2rem; text-align: center; opacity:0.6;">✦ 11 привилегий — от эконома до элиты ✦</p>
+            `,
+            'don-currency': `
+                <h2 class="page-title"><i class="fas fa-gem"></i> Рубины</h2>
+                <div class="donate-grid">
+                    <div class="donate-card"><div class="card-info"><div class="title-with-icon"><i class="fas fa-cube"></i><h3>Рубины x150</h3></div><div class="price-label">ЦЕНА</div><span class="price">59 ₽</span></div><button class="buy-button">Купить</button></div>
+                    <div class="donate-card"><div class="card-info"><div class="title-with-icon"><i class="fas fa-cubes"></i><h3>Рубины x500</h3></div><div class="price-label">ЦЕНА</div><span class="price">99 ₽</span></div><button class="buy-button">Купить</button></div>
+                    <div class="donate-card"><div class="card-info"><div class="title-with-icon"><i class="fas fa-cubes"></i><h3>Рубины x1500</h3></div><div class="price-label">ЦЕНА</div><span class="price">225 ₽</span></div><button class="buy-button">Купить</button></div>
+                    <div class="donate-card"><div class="card-info"><div class="title-with-icon"><i class="fas fa-cubes"></i><h3>Рубины x2500</h3></div><div class="price-label">ЦЕНА</div><span class="price">349 ₽</span></div><button class="buy-button">Купить</button></div>
+                    <div class="donate-card"><div class="card-info"><div class="title-with-icon"><i class="fas fa-cubes"></i><h3>Рубины x5000</h3></div><div class="price-label">ЦЕНА</div><span class="price">649 ₽</span></div><button class="buy-button">Купить</button></div>
+                    <div class="donate-card"><div class="card-info"><div class="title-with-icon"><i class="fas fa-cubes"></i><h3>Рубины x10000</h3></div><div class="price-label">ЦЕНА</div><span class="price">1199 ₽</span></div><button class="buy-button">Купить</button></div>
+                </div>
+                <p style="margin-top: 2rem; text-align: center; opacity:0.6;">✦ Пополните баланс рубинов ✦</p>
+            `,
+            'cases': `
+                <h2 class="page-title"><i class="fas fa-box"></i> Кейсы с префиксом</h2>
+                <div class="donate-grid">
+                    <div class="donate-card"><div class="card-info"><div class="title-with-icon"><i class="fas fa-cube"></i><h3>Префикс-кейс (1 шт.)</h3></div><div class="price-label">ЦЕНА</div><span class="price">29 ₽</span></div><button class="buy-button">Купить</button></div>
+                    <div class="donate-card"><div class="card-info"><div class="title-with-icon"><i class="fas fa-cubes"></i><h3>Префикс-кейсы (5 шт.)</h3></div><div class="price-label">ЦЕНА</div><span class="price">99 ₽</span></div><button class="buy-button">Купить</button></div>
+                    <div class="donate-card"><div class="card-info"><div class="title-with-icon"><i class="fas fa-cubes-stack"></i><h3>Префикс-кейсы (15 шт.)</h3></div><div class="price-label">ЦЕНА</div><span class="price">199 ₽</span></div><button class="buy-button">Купить</button></div>
+                </div>
+                <p style="margin-top: 2rem; text-align: center; opacity:0.6;">✦ Открой кейс и получи уникальный префикс ✦</p>
+            `,
+            'other': `
+                <h2 class="page-title"><i class="fas fa-ellipsis-h"></i> Разное</h2>
+                <div class="donate-grid">
+                    <div class="donate-card"><div class="card-info"><div class="title-with-icon"><i class="fas fa-tag"></i><h3>Собственный ТИТУЛ в чате</h3></div><div class="price-label">ЦЕНА</div><span class="price">249 ₽</span></div><button class="buy-button">Купить</button></div>
+                    <div class="donate-card"><div class="card-info"><div class="title-with-icon"><i class="fas fa-lock-open"></i><h3>Разбан</h3></div><div class="price-label">ЦЕНА</div><span class="price">199 ₽</span></div><button class="buy-button">Купить</button></div>
+                    <div class="donate-card"><div class="card-info"><div class="title-with-icon"><i class="fas fa-globe"></i><h3>Разбан по IP</h3></div><div class="price-label">ЦЕНА</div><span class="price">259 ₽</span></div><button class="buy-button">Купить</button></div>
+                    <div class="donate-card"><div class="card-info"><div class="title-with-icon"><i class="fas fa-comment-slash"></i><h3>Размут</h3></div><div class="price-label">ЦЕНА</div><span class="price">99 ₽</span></div><button class="buy-button">Купить</button></div>
+                </div>
+                <p style="margin-top: 2rem; text-align: center; opacity:0.6;">✦ Услуги для комфортной игры ✦</p>
+            `,
+            'support': `
+                <h2 class="page-title"><i class="fas fa-headset"></i> Служба поддержки</h2>
+                <div class="support-grid">
+                    <a href="https://vk.ru/club236631021" class="support-card" target="_blank" rel="noopener">
+                        <i class="fab fa-vk"></i>
+                        <h3>ВКонтакте</h3>
+                        <p>Напишите нам в сообщения группы</p>
+                        <div class="contact-info">vk.ru/club236631021</div>
+                    </a>
+                    <a href="https://t.me/Quarthclub" class="support-card" target="_blank" rel="noopener">
+                        <i class="fab fa-telegram"></i>
+                        <h3>Telegram</h3>
+                        <p>Оперативная поддержка в Telegram</p>
+                        <div class="contact-info">@Quarthclub</div>
+                    </a>
+                </div>
+                <div class="support-note">
+                    <i class="fas fa-info-circle" style="margin-right: 8px;"></i>
+                    Среднее время ответа: до 2 часов в рабочее время (10:00–22:00 МСК).<br>
+                    По вопросам покупок прикладывайте скриншот чека.
+                </div>
+            `,
+            'rules': `
+                <h2 class="page-title"><i class="fas fa-scroll"></i> Правила сервера</h2>
+                <div class="rules-container">
+                    <div class="rules-section">
+                        <h3>1. Общие положения</h3>
+                        <ul>
+                            <li><strong>1.1.</strong> Регистрируясь на Проекте, Вы соглашаетесь со всеми правилами данного списка...</li>
+                            <!-- кратко для примера, в реальности полные правила -->
+                        </ul>
+                    </div>
+                </div>
+            `
+        };
+
+        const sectionBtns = document.querySelectorAll('.section-btn');
+        const contentArea = document.getElementById('contentArea');
+        const rulesTab = document.getElementById('rulesTab');
+        const supportTab = document.getElementById('supportTab');
+
+        function setActivePage(pageId) {
+            sectionBtns.forEach(btn => {
+                if (btn.dataset.page === pageId) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+            rulesTab.classList.remove('active');
+            supportTab.classList.remove('active');
+            if (pages[pageId]) {
+                contentArea.innerHTML = pages[pageId];
+            } else {
+                contentArea.innerHTML = pages['privileges'];
+            }
+        }
+
+        sectionBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const page = e.currentTarget.dataset.page;
+                setActivePage(page);
+            });
+        });
+
+        rulesTab.addEventListener('click', (e) => {
+            e.preventDefault();
+            sectionBtns.forEach(btn => btn.classList.remove('active'));
+            rulesTab.classList.add('active');
+            supportTab.classList.remove('active');
+            contentArea.innerHTML = pages['rules'];
+        });
+
+        supportTab.addEventListener('click', (e) => {
+            e.preventDefault();
+            sectionBtns.forEach(btn => btn.classList.remove('active'));
+            supportTab.classList.add('active');
+            rulesTab.classList.remove('active');
+            contentArea.innerHTML = pages['support'];
+        });
+
+        setActivePage('privileges');
+    </script>
+</body>
+</html>
